@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Fragment, useEffect, useState } from "react";
 import {
   Droplets,
   Microscope,
@@ -23,9 +24,33 @@ const Mushroom = createLucideIcon("mushroom", [
   ["path", { d: "M9 13v3a3 3 0 0 0 6 0v-3" }],
 ]);
 
-/** Break copy anywhere. Extra spaces and line breaks are ignored on the site. */
+/**
+ * Break copy anywhere. Extra spaces and line breaks are ignored on the site.
+ * Add inline links with markdown syntax: [link text](/some/page)
+ */
 function copy(text: string) {
   return text.replace(/\s+/g, " ").trim();
+}
+
+function CopyText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, index) => {
+        const match = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+        if (!match) return <Fragment key={index}>{part}</Fragment>;
+        return (
+          <Link
+            key={index}
+            href={match[2]}
+            className="text-[#00340c] underline decoration-[#00340c]/40 underline-offset-4 hover:decoration-[#00340c]"
+          >
+            {match[1]}
+          </Link>
+        );
+      })}
+    </>
+  );
 }
 
 const STAGES = [
@@ -47,9 +72,12 @@ const STAGES = [
     id: "working",
     label: "Working",
     kicker: "The work",
-    title: "They eat the pile from the inside",
+    title: "Hard workers when they are warm and happy",
     body: copy(`
       At optimal temperature red wiggler can take in about half its weight in scraps a day.
+      If the bin temperature drops below 55 degrees Fahrenheit the worms will slow down and stop eating.
+      If you see the worms trying to escape the bin, it means they arent happy with the current conditions.
+      It could be temperate, extreme PH levels from very acidic or very alkaline scraps, or a lack of oxygen.
       Their castings are ground up, mixed, and seeded with the bacteria from its gut.
       The castings are added as a soil amendment to boost biology and create a rich, nutrient-dense soil for plants.
     `),
@@ -60,8 +88,12 @@ const STAGES = [
     kicker: "The finish",
     title: "Scraps, rewritten",
     body: copy(`
-      The pile is dark, crumbly, and smells like a forest floor.
-      That handful is what goes back into the bed.
+      Fresh castings are rich in fulvic acid, whose negatively charged molecules
+      bond with minerals and clay to pull loose soil into small, breathable clumps.
+      They are also teeming with nutrient-fixing microbes and bacteria
+      that slowly break down rocks and locked-up minerals already in your ground.
+      As those microbes go to work, they turn raw minerals into
+      plant-available nutrients your roots can actually take up.
     `),
   },
   {
@@ -70,9 +102,10 @@ const STAGES = [
     kicker: "The take",
     title: "It leaves through the bottom",
     body: copy(`
-      Finished castings drop through the holes.
-      The worms stay up with the food,
-      and the bin keeps working while the black gold comes out.
+      The finished castings can be harvested from the bottom of the bin.
+      If the bin is extra moist and the bottom is more moist than the top there will be 
+      worms that are perfectly happy to stay in the moist bottom. This means some worms will be harvested with the castings.
+      Ideally you want the bottom to be dry and crumbly so the worms migrate up to the fresh moist scraps.
     `),
   },
 ] as const;
@@ -82,18 +115,22 @@ const BENEFITS = [
     id: "plants",
     title: "Plants",
     body: copy(`
-      Castings feed without the jolt of a salt fertilizer.
-      Plants get a slow supply of nutrients,
-      plus the growth signals researchers keep finding in vermicompost.
+      Castings feed plants with a balanced and sustainable supply of nutrients without the risk of burning with synthetic fertilizers.
+      Synthetic fertilizaers will give your plant a great boost but at the cost of burning out the microbes in the soil.
+      With organic soil packed with biology plants get a long lasting supply of nutrients.
+      Additonally, castings have natural plant growth hormones — like auxins and cytokinins — made by
+      microbes in the worm's gut that stimulate stronger roots, germination, and leaf growth.
     `),
   },
   {
     id: "roots",
     title: "Roots",
     body: copy(`
-      Worm tunnels are already-dug hallways.
-      Roots follow the air and the moisture
-      instead of stalling in packed ground.
+      Worm tunnels create the perfect pathways for roots to effortlessly burrow through.
+      Ironically air is one of or even the most important ingrediant for productive soil.
+      Microbes convert nitrogen and other gases into plant available nutrients - 
+      [View this article to Learn more](/education/biology/how-soil-microbes-fix-nitrogen).
+      A thriving worm population act as a continous tiller, creating a network of tunnels that allow air and water to circulate freely.
     `),
   },
   {
@@ -402,7 +439,7 @@ export function WormBinStory() {
                       {item.title}
                     </h3>
                     <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#3c342c]">
-                      {item.body}
+                      <CopyText text={item.body} />
                     </p>
                   </div>
                 );
@@ -456,7 +493,7 @@ export function WormBinStory() {
                   <div>
                     <h4 className="catalog-display text-xl">{benefit.title}</h4>
                     <p className="mt-1 text-base leading-relaxed text-[#3c342c]">
-                      {benefit.body}
+                      <CopyText text={benefit.body} />
                     </p>
                   </div>
                 </li>

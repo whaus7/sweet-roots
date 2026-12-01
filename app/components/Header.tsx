@@ -15,19 +15,17 @@ const STORE = [
 
 const EDUCATION_SECTIONS = [
   {
-    title: "CSA",
-    items: [{ href: "/csa#how-it-works", label: "How a share works" }],
+    title: "Biology",
+    items: [
+      {
+        href: "/education/biology/how-soil-microbes-fix-nitrogen",
+        label: "From gas to nutrients - The importance of aerated soil",
+      },
+    ],
   },
   {
-    title: "Soil tests",
-    items: [
-      { href: "/details/compaction", label: "Compaction" },
-      { href: "/details/brix", label: "Brix" },
-      { href: "/details/plfa", label: "PLFA" },
-      { href: "/details/npk", label: "NPK" },
-      { href: "/details/microscopy", label: "Microscopy" },
-      { href: "/details/cnratio", label: "Carbon to nitrogen" },
-    ],
+    title: "CSA",
+    items: [{ href: "/csa#how-it-works", label: "How a share works" }],
   },
   {
     title: "Microgreens",
@@ -53,6 +51,17 @@ const EDUCATION_SECTIONS = [
       },
     ],
   },
+  {
+    title: "Soil tests",
+    items: [
+      { href: "/details/compaction", label: "Compaction" },
+      { href: "/details/brix", label: "Brix" },
+      { href: "/details/plfa", label: "PLFA" },
+      { href: "/details/npk", label: "NPK" },
+      { href: "/details/microscopy", label: "Microscopy" },
+      { href: "/details/cnratio", label: "Carbon to nitrogen" },
+    ],
+  },
 ];
 
 function EducationLinks({
@@ -67,17 +76,19 @@ function EducationLinks({
   layout?: "row" | "stack";
 }) {
   return (
-    <div className={layout === "row" ? "flex items-start" : undefined}>
+    <div
+      className={
+        layout === "row"
+          ? "grid grid-cols-2 gap-x-2 gap-y-3 p-2 lg:grid-cols-3"
+          : undefined
+      }
+    >
       {EDUCATION_SECTIONS.map((section) => (
         <div
           key={section.title}
           role="group"
           aria-label={section.title}
-          className={
-            layout === "row"
-              ? "min-w-44 border-l border-gray-100 px-1 first:border-l-0"
-              : undefined
-          }
+          className={layout === "row" ? "px-1" : undefined}
         >
           <p className={titleClassName}>{section.title}</p>
           {section.items.map((item) => (
@@ -298,13 +309,13 @@ export function Header() {
                 </svg>
               </button>
               {isEducationOpen ? (
-                <div className="absolute left-1/2 top-full z-50 w-max -translate-x-1/2 pt-1">
-                  <div className="rounded-lg border border-gray-200 bg-white py-2 shadow-lg">
+                <div className="absolute left-1/2 top-full z-50 w-[30rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-1 lg:w-[44rem]">
+                  <div className="rounded-lg border border-gray-200 bg-white shadow-lg">
                     <EducationLinks
                       layout="row"
                       onNavigate={() => setIsEducationOpen(false)}
-                      titleClassName="whitespace-nowrap px-4 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-400"
-                      linkClassName="block whitespace-nowrap px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-700"
+                      titleClassName="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-400"
+                      linkClassName="block rounded-md px-3 py-1.5 text-sm leading-snug text-gray-700 hover:bg-green-50 hover:text-green-700"
                     />
                   </div>
                 </div>

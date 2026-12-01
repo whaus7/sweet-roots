@@ -9,6 +9,7 @@ const PATHS = [
   "/store/microgreens",
   "/contact",
   "/about",
+  "/education/biology/how-soil-microbes-fix-nitrogen",
   "/details/compaction",
   "/details/brix",
   "/details/plfa",
