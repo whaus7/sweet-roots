@@ -66,28 +66,49 @@ export default function CompostingWormsPage() {
                 More biodiversity in your soil means more nutrient dense food for your family.
               `),
               copy(`
-                Those microbes keep working after the casting is in the soil.
-                They help hold nutrients where roots can reach them,
-                instead of letting them wash through.
-                You are adding the reactor's output, not a bag of salt.
+                Worm castings also protect those nutrients through a process called chelation
+                (from the Greek word for "claw").
+                Plant roots can only drink nutrients that stay dissolved in soil water.
+                Left on their own, raw minerals are like loose cargo —
+                rain can wash them away, or they can react with oxygen, clay, or other minerals
+                and harden into solid, insoluble compounds (much like iron turning into rust).
+                When that happens, the nutrient is "locked up":
+                it is still sitting right there in the ground,
+                but it is sealed in a form roots cannot drink.
+              `),
+              copy(`
+                Chelation works like a gentle escort holding each mineral in a protective grip,
+                shielding it from those reactions so it stays in the root zone
+                and gets handed right over when the plant is ready to feed.
+                Scientifically, natural organic molecules in the castings — especially humic and fulvic acids —
+                bind to positively charged mineral ions like iron, zinc, calcium, and magnesium,
+                keeping them soluble and plant-available instead of letting them precipitate and lock up in the soil.
               `),
             ],
           },
           {
-            heading: "A herd from the farm",
+            heading: "Why chelation is important",
             paragraphs: [
               copy(`
-                Buy composting worms here for a worm farm or a household bin.
-                A 100-count herd starts small.
-                A 300-count pack stocks a larger bin and starts producing sooner.
-                US shipping is $6 on the order.
-                We hold a box through a hard freeze or a heat wave
-                rather than send worms into weather that would cook or freeze them.
-                We do not ship live worms to Canada yet.
+                Chelation does more than protect individual minerals — it helps rebuild
+                the physical structure of your soil.
+                The same organic acids and mineral bridges that hold nutrients in place
+                also pull fine sand, silt, and clay particles together into small, stable clumps
+                called soil aggregates.
+                Instead of packing down into dense, suffocating mud, the ground turns into
+                a crumbly texture full of tiny open pockets between those clumps.
+                Those air pockets are what give your bed better aeration,
+                pulling oxygen and atmospheric gases down to roots and the beneficial microbes
+                that turn those gases into plant food.
               `),
               copy(`
-                If there is any issue with the order,
-                we refund it in full. No questions asked.
+                That crumbly, aerated structure pays off in several other ways too.
+                The clumps themselves soak up moisture like tiny sponges while the gaps
+                between them let heavy rain drain through, so roots can drink without rotting
+                in standing water.
+                Roots push deeper with less effort, nutrients stay in the root zone instead
+                of washing away in a storm, and chelated minerals remain available to plants
+                even when soil pH shifts out of the ideal range.
               `),
             ],
           },
