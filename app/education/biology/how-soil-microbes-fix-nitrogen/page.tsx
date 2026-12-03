@@ -157,7 +157,7 @@ const PATHWAY_GROUPS: PathwayGroup[] = [
           energy per unit of food than anaerobic fermentation, allowing
           microbes to rapidly break down dead organic matter and mineralize
           locked-up phosphorus, sulfur, and nitrogen into plant-available
-          forms.
+          forms. This is why tilling creates a bacerial boom in the soil and all that organic matter that was tilled in decomposes quickly.
         `),
       },
       {

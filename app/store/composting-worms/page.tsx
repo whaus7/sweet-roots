@@ -7,8 +7,16 @@ import { WORM_FAQS } from "@/app/lib/faqs";
 import { pageMeta } from "@/app/lib/site";
 import { productJsonLd } from "@/app/lib/seo";
 
-const description =
-  "Composting worms for sale from Jord Haus Farms in Redmond. Live European red wigglers for worm farms and bins, packed here and shipped in the United States.";
+/** Break copy anywhere. Extra spaces and line breaks are ignored on the site. */
+function copy(text: string) {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+const description = copy(`
+  Composting worms for sale from Jord Haus Farms in Redmond.
+  Live European red wigglers for worm farms and bins,
+  packed here and shipped in the United States.
+`);
 
 export const metadata = pageMeta({
   title: "Composting worms for sale",
@@ -37,7 +45,10 @@ export default function CompostingWormsPage() {
         id="bioreactors"
         kicker="Composting worms"
         title="Nature's bioreactors"
-        lede="A red wiggler is a living bioreactor. Scraps go in one end. The gut turns them into castings a bed can use."
+        lede={copy(`
+          A red wiggler is a living bioreactor and tireless composting machine.
+          Scraps go in one end and biologicaly rich castings come out the other.
+        `)}
         image={{
           src: "/images/worms/worms-in-scraps.jpg",
           alt: "Red wigglers working through corn scraps and soil",
@@ -48,15 +59,36 @@ export default function CompostingWormsPage() {
           {
             heading: "The gut does the work",
             paragraphs: [
-              "A worm does more than chew. Its gut carries a community of microbes, and that community is what breaks scraps down and works minerals into forms a root can take up. The casting that leaves the worm is the finished batch: ground food, freed nutrients, and the microbes still in it.",
-              "Those microbes keep working after the casting is in the soil. They help hold nutrients where roots can reach them, instead of letting them wash through. You are adding the reactor's output, not a bag of salt.",
+              copy(`
+                A worm does more than chew.
+                Its gut carries a community of over 1,000 microbes!
+                All these microbes create different nutrients and theres over 60 micronutrients or trace minerals that nobody knows about.
+                More biodiversity in your soil means more nutrient dense food for your family.
+              `),
+              copy(`
+                Those microbes keep working after the casting is in the soil.
+                They help hold nutrients where roots can reach them,
+                instead of letting them wash through.
+                You are adding the reactor's output, not a bag of salt.
+              `),
             ],
           },
           {
             heading: "A herd from the farm",
             paragraphs: [
-              "Buy composting worms here for a worm farm or a household bin. A 100-count herd starts small. A 300-count pack stocks a larger bin and starts producing sooner. US shipping is $6 on the order. We hold a box through a hard freeze or a heat wave rather than send worms into weather that would cook or freeze them. We do not ship live worms to Canada yet.",
-              "If there is any issue with the order, we refund it in full. No questions asked.",
+              copy(`
+                Buy composting worms here for a worm farm or a household bin.
+                A 100-count herd starts small.
+                A 300-count pack stocks a larger bin and starts producing sooner.
+                US shipping is $6 on the order.
+                We hold a box through a hard freeze or a heat wave
+                rather than send worms into weather that would cook or freeze them.
+                We do not ship live worms to Canada yet.
+              `),
+              copy(`
+                If there is any issue with the order,
+                we refund it in full. No questions asked.
+              `),
             ],
           },
         ]}

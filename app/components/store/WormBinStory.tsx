@@ -137,36 +137,39 @@ const BENEFITS = [
     id: "microbiome",
     title: "Microbiome",
     body: copy(`
-      A worm gut is a small brewery.
-      Casts come out denser with living bacteria
-      than the soil that went in.
+      A worm gut is a small brewery of beneficial microbes.
+      When you have intense biological activity in the soil, it's much harder for pathogens to take hold.
+      This results in healthier plants and a more resilient garden.
+      With a healthy amount of worms present the soil stays aerated with beneficial aerobic microbes.
+      Anerobic microbes are also present in the soil, but they are not as beneficial as the aerobic microbes.
     `),
   },
   {
     id: "water",
     title: "Water",
     body: copy(`
-      The crumbs hold rain the way a sponge does,
-      and the tunnels let the extra drain.
-      Roots can drink without sitting in a puddle.
+      The more life and biology in the soil the more water it can hold.
+      Organic soil is more porous and allows for better water retention.
+      Roots get the perfect mix of water and air, allowing for better root development and plant growth.
+      This is why worm castings are so great for container gardening and small spaces.
     `),
   },
   {
     id: "disease",
     title: "Disease",
     body: copy(`
-      The microbes in a casting take up space some root diseases need,
-      so those diseases have a harder time taking hold.
-      It is a living effect in the soil, not a spray.
+      The dense amount of microbes in castings take up space some root diseases need, so those diseases have a harder time taking hold.
+      More microbe diversity means more competition, so the pathogens are less likely to thrive.
+      Worm castings also deliver beneficial hormones to the plants that help them resist disease.
     `),
   },
   {
     id: "fungi",
     title: "Fungi",
     body: copy(`
-      Worms shred scraps into pieces fungi can actually colonize.
-      In a bed you don't till,
-      mycorrhizae stay threaded through the tunnels the worms keep open.
+      Worms actually have fungi in their gut which helps spread beneficial mycorrhizae through the soil.
+      Mycorrhizae networks trade nutrients with plant roots in exchange for sugars.
+      This cyclical relationship helps the plants grow and the fungi thrive.
     `),
   },
 ] as const;
