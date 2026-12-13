@@ -213,32 +213,51 @@ const WORMS = [
     scraps: ["18%", "22%", -14],
     working: ["28%", "46%", 16],
     gold: ["20%", "64%", -8],
-    harvest: ["16%", "42%", -12],
+    harvest: ["16%", "52%", -12],
   },
   {
     scraps: ["58%", "30%", 10],
     working: ["62%", "58%", -18],
     gold: ["48%", "72%", 12],
-    harvest: ["48%", "50%", 8],
+    harvest: ["48%", "58%", 8],
   },
   {
     scraps: ["34%", "48%", -6],
     working: ["18%", "70%", 8],
     gold: ["70%", "58%", -16],
-    harvest: ["68%", "44%", -6],
+    harvest: ["68%", "54%", -6],
   },
   {
     scraps: ["72%", "18%", 20],
     working: ["44%", "36%", -10],
     gold: ["30%", "80%", 6],
-    harvest: ["78%", "56%", 14],
+    harvest: ["78%", "64%", 14],
   },
   {
     scraps: ["46%", "64%", 4],
     working: ["74%", "78%", 14],
     gold: ["58%", "48%", -4],
-    harvest: ["32%", "48%", 6],
+    harvest: ["32%", "56%", 6],
   },
+] as const;
+
+const SCRAP_PIECES = [
+  "/images/worms/bin-art/scrap-apple.png",
+  "/images/worms/bin-art/scrap-banana.png",
+  "/images/worms/bin-art/scrap-lettuce.png",
+  "/images/worms/bin-art/scrap-carrot.png",
+  "/images/worms/bin-art/scrap-tomato.png",
+] as const;
+
+const SCRAP_FALLS = [
+  { left: "14%", delay: 0, piece: 0, size: 28, spin: -18 },
+  { left: "32%", delay: 0.45, piece: 2, size: 32, spin: 12 },
+  { left: "48%", delay: 0.9, piece: 1, size: 34, spin: -8 },
+  { left: "64%", delay: 0.25, piece: 4, size: 26, spin: 20 },
+  { left: "78%", delay: 0.7, piece: 3, size: 30, spin: -14 },
+  { left: "22%", delay: 1.15, piece: 1, size: 24, spin: 16 },
+  { left: "56%", delay: 1.4, piece: 0, size: 22, spin: -22 },
+  { left: "70%", delay: 1.05, piece: 2, size: 28, spin: 10 },
 ] as const;
 
 const HOLES = [16, 38, 62, 84] as const;
@@ -249,10 +268,6 @@ function goldHeight(stage: number) {
 
 function scrapHeight(stage: number) {
   return ["84%", "78%", "0%", "0%"][stage];
-}
-
-function goldOpacity(stage: number) {
-  return [1, 0.5, 0.95, 0.85][stage];
 }
 
 export function WormBinStory() {
@@ -313,6 +328,12 @@ export function WormBinStory() {
           16% { opacity: 1; }
           100% { transform: translateY(62px) scale(1); opacity: 0.15; }
         }
+        @keyframes scrap-fall {
+          0% { transform: translateY(-18px) rotate(var(--scrap-spin, 0deg)) scale(0.7); opacity: 0; }
+          14% { opacity: 1; }
+          78% { opacity: 0.85; }
+          100% { transform: translateY(210px) rotate(calc(var(--scrap-spin, 0deg) * -1.4)) scale(1); opacity: 0; }
+        }
         .worm-undulate {
           animation: worm-undulate 2.8s ease-in-out infinite;
           transform-origin: 50% 55%;
@@ -320,8 +341,9 @@ export function WormBinStory() {
         }
         .sprout-rise { animation: sprout-rise 900ms ease-out both; transform-origin: bottom center; }
         .casting-fall { animation: casting-fall 1.45s ease-in infinite; }
+        .scrap-fall { animation: scrap-fall 2.1s ease-in infinite; }
         @media (prefers-reduced-motion: reduce) {
-          .worm-undulate, .sprout-rise, .casting-fall { animation: none; }
+          .worm-undulate, .sprout-rise, .casting-fall, .scrap-fall { animation: none; }
         }
       `}</style>
 
@@ -386,16 +408,14 @@ export function WormBinStory() {
                       className="absolute inset-x-0 bottom-0 z-[2] transition-[height,opacity] duration-[1600ms] ease-in-out"
                       style={{
                         height: goldHeight(stage),
-                        opacity: goldOpacity(stage),
+                        opacity: 1,
                       }}
                     >
-                      {stage <= 1 ? null : (
-                        <div className="absolute inset-0 bg-gradient-to-b from-[#3a2a1c]/90 via-[#1a120e]/95 to-[#0c0a08]" />
-                      )}
+                      <div className="absolute inset-0 bg-gradient-to-b from-[#5c4030]/55 via-[#3a2a1c]/60 to-[#2a1c14]/70" />
                       <img
-                        src="/images/worms/bin-art/bin-castings-texture.png"
+                        src="/images/worms/bin-art/bin-castings-texture.png?v=2"
                         alt=""
-                        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70 mix-blend-multiply"
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                       />
                       <div className="absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-[#8d6a45]/55 to-transparent" />
                     </div>
@@ -441,6 +461,8 @@ export function WormBinStory() {
                         />
                       </div>
                     ) : null}
+
+                    <ScrapRain show={stage === 3} reduced={reduced} />
                   </div>
 
                   <BinFloor open={stage === 3} />
@@ -651,6 +673,44 @@ function BinFloor({ open }: { open: boolean }) {
               : "inset 0 1px 3px rgba(0,0,0,0.4), 0 1px 0 rgba(255,220,180,0.12)",
           }}
         />
+      ))}
+    </div>
+  );
+}
+
+function ScrapRain({ show, reduced }: { show: boolean; reduced: boolean }) {
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 z-[15] overflow-hidden transition-opacity duration-700"
+      style={{ opacity: show ? 1 : 0 }}
+      aria-hidden
+    >
+      {SCRAP_FALLS.map((item, index) => (
+        <span
+          key={`${item.left}-${item.delay}-${index}`}
+          className={reduced ? "absolute top-2" : "scrap-fall absolute top-2"}
+          style={
+            reduced
+              ? {
+                  left: item.left,
+                  transform: `translateY(${40 + (index % 3) * 36}px) rotate(${item.spin}deg)`,
+                  opacity: 0.55,
+                  ["--scrap-spin" as string]: `${item.spin}deg`,
+                }
+              : {
+                  left: item.left,
+                  animationDelay: `${item.delay}s`,
+                  ["--scrap-spin" as string]: `${item.spin}deg`,
+                }
+          }
+        >
+          <img
+            src={SCRAP_PIECES[item.piece]}
+            alt=""
+            className="h-auto max-w-none object-contain"
+            style={{ width: item.size }}
+          />
+        </span>
       ))}
     </div>
   );
