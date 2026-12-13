@@ -213,67 +213,46 @@ const WORMS = [
     scraps: ["18%", "22%", -14],
     working: ["28%", "46%", 16],
     gold: ["20%", "64%", -8],
-    harvest: ["12%", "1%", -12],
+    harvest: ["16%", "42%", -12],
   },
   {
     scraps: ["58%", "30%", 10],
     working: ["62%", "58%", -18],
     gold: ["48%", "72%", 12],
-    harvest: ["42%", "0%", 8],
+    harvest: ["48%", "50%", 8],
   },
   {
     scraps: ["34%", "48%", -6],
     working: ["18%", "70%", 8],
     gold: ["70%", "58%", -16],
-    harvest: ["64%", "3%", -6],
+    harvest: ["68%", "44%", -6],
   },
   {
     scraps: ["72%", "18%", 20],
     working: ["44%", "36%", -10],
     gold: ["30%", "80%", 6],
-    harvest: ["78%", "1%", 14],
+    harvest: ["78%", "56%", 14],
   },
   {
     scraps: ["46%", "64%", 4],
     working: ["74%", "78%", 14],
     gold: ["58%", "48%", -4],
-    harvest: ["28%", "4%", 6],
+    harvest: ["32%", "48%", 6],
   },
 ] as const;
 
 const HOLES = [16, 38, 62, 84] as const;
 
-const CRUMBS = [
-  [6, 18, 11, 0],
-  [14, 42, 16, 1],
-  [22, 70, 8, 2],
-  [28, 28, 13, 1],
-  [36, 56, 18, 0],
-  [44, 22, 7, 2],
-  [48, 78, 14, 1],
-  [56, 40, 12, 0],
-  [62, 64, 20, 2],
-  [70, 18, 9, 1],
-  [74, 48, 15, 0],
-  [82, 30, 12, 2],
-  [88, 72, 8, 1],
-  [12, 84, 13, 0],
-  [33, 88, 9, 2],
-  [66, 86, 11, 1],
-  [90, 52, 7, 0],
-  [8, 58, 6, 2],
-] as const;
-
 function goldHeight(stage: number) {
-  return ["12%", "42%", "82%", "42%"][stage];
+  return ["12%", "38%", "82%", "42%"][stage];
 }
 
 function scrapHeight(stage: number) {
-  return ["84%", "34%", "0%", "30%"][stage];
+  return ["84%", "78%", "0%", "0%"][stage];
 }
 
-function bedHeight(stage: number) {
-  return ["22%", "74%", "94%", "74%"][stage];
+function goldOpacity(stage: number) {
+  return [1, 0.5, 0.95, 0.85][stage];
 }
 
 export function WormBinStory() {
@@ -308,9 +287,22 @@ export function WormBinStory() {
       className="border-t border-[#d9d0c0] bg-[#ebe4d4] py-16 text-[#1c1812] sm:py-24"
     >
       <style>{`
-        @keyframes worm-wiggle {
-          0%, 100% { transform: translateY(0) rotate(-4deg); }
-          50% { transform: translateY(-3px) rotate(5deg); }
+        @keyframes worm-undulate {
+          0%, 100% {
+            transform: translateY(0) rotate(-3deg) scaleX(1) scaleY(1) skewX(0deg);
+          }
+          20% {
+            transform: translateY(-2px) rotate(4deg) scaleX(1.1) scaleY(0.9) skewX(6deg);
+          }
+          40% {
+            transform: translateY(1px) rotate(-5deg) scaleX(0.92) scaleY(1.08) skewX(-7deg);
+          }
+          60% {
+            transform: translateY(-1px) rotate(3deg) scaleX(1.08) scaleY(0.94) skewX(5deg);
+          }
+          80% {
+            transform: translateY(2px) rotate(-2deg) scaleX(0.96) scaleY(1.04) skewX(-4deg);
+          }
         }
         @keyframes sprout-rise {
           from { transform: scaleY(0.2); opacity: 0; }
@@ -321,11 +313,15 @@ export function WormBinStory() {
           16% { opacity: 1; }
           100% { transform: translateY(62px) scale(1); opacity: 0.15; }
         }
-        .worm-wiggle { animation: worm-wiggle 1.6s ease-in-out infinite; transform-origin: center; }
+        .worm-undulate {
+          animation: worm-undulate 2.8s ease-in-out infinite;
+          transform-origin: 50% 55%;
+          will-change: transform;
+        }
         .sprout-rise { animation: sprout-rise 900ms ease-out both; transform-origin: bottom center; }
         .casting-fall { animation: casting-fall 1.45s ease-in infinite; }
         @media (prefers-reduced-motion: reduce) {
-          .worm-wiggle, .sprout-rise, .casting-fall { animation: none; }
+          .worm-undulate, .sprout-rise, .casting-fall { animation: none; }
         }
       `}</style>
 
@@ -352,38 +348,56 @@ export function WormBinStory() {
               Continous Flow Through (CFT) Worm Bin
             </p>
             <div className="relative mt-4">
-              <div className="relative z-10 mx-4 h-4 rounded-t-md bg-[#6b4a30] shadow-[0_8px_16px_rgba(40,24,12,0.16)]" />
               <div
-                className="relative -mt-px rounded-b-2xl p-3 pt-2 shadow-[0_18px_40px_rgba(40,24,12,0.16)]"
+                className="relative z-10 mx-4 h-4 rounded-t-md shadow-[0_8px_16px_rgba(40,24,12,0.16)]"
                 style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(90deg, #6d4a30 0 18px, #7d5840 18px 20px, #624228 20px 34px)",
+                  background:
+                    "linear-gradient(180deg, #8a6242 0%, #6b4a30 55%, #553820 100%)",
+                }}
+              />
+              <div
+                className="relative -mt-px rounded-b-2xl p-3 pt-2 shadow-[0_18px_40px_rgba(40,24,12,0.18)]"
+                style={{
+                  backgroundImage: [
+                    "linear-gradient(180deg, rgba(255,240,210,0.14), transparent 42%, rgba(20,10,0,0.22))",
+                    "repeating-linear-gradient(90deg, #7a5638 0 22px, #6b4a30 22px 24px, #855e42 24px 46px, #5c3e28 46px 48px)",
+                  ].join(", "),
                 }}
               >
                 <div className="flex h-[30rem] flex-col sm:h-[34rem]">
-                  <div className="relative min-h-0 flex-1 overflow-hidden bg-[#f0e2cc]">
+                  <div
+                    className="relative min-h-0 flex-1 overflow-hidden rounded-sm shadow-[inset_0_0_0_1px_rgba(80,50,30,0.25),inset_0_12px_28px_rgba(60,40,20,0.12)]"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse at 50% 28%, #f6ecd8 0%, #e8d7bc 52%, #d4c09a 100%)",
+                    }}
+                  >
                     <div
-                      className="absolute inset-x-0 bottom-0 bg-[#6a4c34] transition-[height] duration-[1600ms] ease-in-out"
-                      style={{ height: bedHeight(stage) }}
-                    />
-
-                    <div
-                      className="absolute inset-x-0 bottom-0 transition-[height] duration-[1600ms] ease-in-out"
-                      style={{ height: goldHeight(stage) }}
+                      className="absolute inset-x-0 top-0 z-[1] overflow-hidden transition-all duration-[1600ms] ease-in-out [mask-image:linear-gradient(to_bottom,#000_86%,transparent)]"
+                      style={{
+                        height: scrapHeight(stage),
+                        opacity: stage >= 2 ? 0 : 1,
+                      }}
                     >
-                      <div className="absolute inset-0 bg-gradient-to-b from-[#3a2a1c] via-[#1a120e] to-[#0c0a08]" />
-                      <Crumbs />
-                      <div className="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-[#8d6a45]/80 to-transparent" />
+                      <Scraps stage={stage} />
                     </div>
 
                     <div
-                      className="absolute inset-x-0 top-0 overflow-hidden transition-all duration-[1600ms] ease-in-out [mask-image:linear-gradient(to_bottom,#000_86%,transparent)]"
+                      className="absolute inset-x-0 bottom-0 z-[2] transition-[height,opacity] duration-[1600ms] ease-in-out"
                       style={{
-                        height: scrapHeight(stage),
-                        opacity: stage === 2 ? 0 : 1,
+                        height: goldHeight(stage),
+                        opacity: goldOpacity(stage),
                       }}
                     >
-                      <Scraps faded={stage === 1} />
+                      {stage <= 1 ? null : (
+                        <div className="absolute inset-0 bg-gradient-to-b from-[#3a2a1c]/90 via-[#1a120e]/95 to-[#0c0a08]" />
+                      )}
+                      <img
+                        src="/images/worms/bin-art/bin-castings-texture.png"
+                        alt=""
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70 mix-blend-multiply"
+                      />
+                      <div className="absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-[#8d6a45]/55 to-transparent" />
                     </div>
 
                     {WORMS.map((worm, index) => {
@@ -409,7 +423,7 @@ export function WormBinStory() {
                             className="block"
                             style={{ transform: index % 2 === 1 ? "scaleX(-1)" : undefined }}
                           >
-                            <WormGraphic delay={index * 0.18} />
+                            <WormGraphic delay={index * 0.28} reduced={reduced} />
                           </span>
                         </div>
                       );
@@ -435,7 +449,7 @@ export function WormBinStory() {
                     className="relative h-16 overflow-hidden"
                     style={{
                       background:
-                        "linear-gradient(to bottom, #6a5340 0%, #b7a48c 34%, #e3d5c2 100%)",
+                        "linear-gradient(to bottom, #5a4332 0%, #a89278 40%, #e8dcc8 100%)",
                     }}
                   >
                     <HarvestSpill show={stage === 3} reduced={reduced} />
@@ -580,64 +594,49 @@ function BenefitSplit({
   );
 }
 
-function WormGraphic({ delay }: { delay: number }) {
+function WormGraphic({ delay, reduced }: { delay: number; reduced: boolean }) {
   return (
     <img
-      src="/images/worms/bin-art/bin-worm.png"
+      src="/images/worms/bin-art/bin-worm-a.png?v=2"
       alt=""
-      className="worm-wiggle h-16 w-16 max-w-none object-contain"
-      style={{ animationDelay: `${delay}s` }}
+      className={`h-20 w-20 max-w-none object-contain ${reduced ? "" : "worm-undulate"}`}
+      style={reduced ? undefined : { animationDelay: `${delay}s` }}
     />
   );
 }
 
-function Scraps({ faded }: { faded: boolean }) {
+function Scraps({ stage }: { stage: number }) {
+  const freshOpacity = stage === 0 ? 1 : 0;
+  const compostOpacity = stage === 1 ? 1 : 0;
+
   return (
-    <div
-      className="relative h-full transition-opacity duration-700"
-      style={{ opacity: faded ? 0.55 : 1 }}
-      aria-hidden
-    >
+    <div className="relative h-full" aria-hidden>
       <img
         src="/images/worms/bin-art/bin-scrap-pile.png"
         alt=""
-        className="pointer-events-none absolute left-1/2 top-0 w-[108%] max-w-none -translate-x-1/2 select-none"
+        className="pointer-events-none absolute left-1/2 top-0 w-[108%] max-w-none -translate-x-1/2 select-none transition-opacity duration-[1100ms] ease-in-out"
+        style={{ opacity: freshOpacity }}
       />
-    </div>
-  );
-}
-
-
-function Crumbs() {
-  const fills = ["#c6a36a", "#4a3424", "#24180f"];
-  return (
-    <div className="absolute inset-0" aria-hidden>
-      {CRUMBS.map(([left, top, size, tone]) => (
-        <svg
-          key={`${left}-${top}`}
-          viewBox="0 0 20 16"
-          className="absolute"
-          style={{ left: `${left}%`, top: `${top}%`, width: size, height: size * 0.75 }}
-          aria-hidden
-        >
-          <path
-            d={
-              tone === 1
-                ? "M2 9 C 3 3, 9 2, 14 6 C 19 10, 16 15, 9 14 C 4 13, 1 11, 2 9"
-                : "M4 8 C 6 2, 12 3, 16 7 C 18 12, 12 15, 7 13 C 3 12, 2 10, 4 8"
-            }
-            fill={fills[tone]}
-            opacity="0.85"
-          />
-        </svg>
-      ))}
+      <img
+        src="/images/worms/bin-art/bin-scrap-pile-composting.png?v=3"
+        alt=""
+        className="pointer-events-none absolute left-1/2 top-0 w-[108%] max-w-none -translate-x-1/2 select-none transition-opacity duration-[1100ms] ease-in-out"
+        style={{ opacity: compostOpacity }}
+      />
     </div>
   );
 }
 
 function BinFloor({ open }: { open: boolean }) {
   return (
-    <div className="relative h-7" aria-hidden>
+    <div
+      className="relative h-7"
+      aria-hidden
+      style={{
+        background:
+          "linear-gradient(180deg, #6a4c34 0%, #5a3e2a 55%, #4a321f 100%)",
+      }}
+    >
       {HOLES.map((left) => (
         <span
           key={left}
@@ -645,11 +644,11 @@ function BinFloor({ open }: { open: boolean }) {
           style={{
             left: `${left}%`,
             background: open
-              ? "radial-gradient(circle at 50% 42%, #5a4030 0 18%, #140e0b 58%, #1c140f 100%)"
-              : "radial-gradient(circle at 50% 40%, #8d6848 0 30%, #5c3e2a 72%, #4a321f 100%)",
+              ? "radial-gradient(circle at 50% 38%, #4a3428 0 14%, #120c0a 52%, #1a120e 100%)"
+              : "radial-gradient(circle at 50% 38%, #a07850 0 28%, #6b4a30 68%, #4a321f 100%)",
             boxShadow: open
-              ? "inset 0 3px 5px rgba(0,0,0,0.65), 0 0 0 2px rgba(74,48,28,0.45)"
-              : "inset 0 1px 2px rgba(0,0,0,0.35)",
+              ? "inset 0 3px 6px rgba(0,0,0,0.7), 0 0 0 1.5px rgba(60,40,24,0.5)"
+              : "inset 0 1px 3px rgba(0,0,0,0.4), 0 1px 0 rgba(255,220,180,0.12)",
           }}
         />
       ))}
@@ -705,6 +704,7 @@ function CastingDrop({ variant }: { variant: number }) {
         fill="#1a120e"
       />
       <path d="M7 7 C 9 5, 12 6, 12 8" fill="#6b5038" opacity="0.55" />
+      <path d="M9 9 C 11 8, 13 9, 12 11" fill="#3a2a1c" opacity="0.65" />
     </svg>
   );
 }
@@ -721,6 +721,7 @@ function CastingPile() {
       <path d="M70 46 C 74 40, 84 40, 88 47" fill="#c6a36a" opacity="0.45" />
       <path d="M176 44 C 182 38, 194 39, 196 46" fill="#6b5038" opacity="0.8" />
       <path d="M230 48 C 236 42, 248 44, 246 52" fill="#c6a36a" opacity="0.35" />
+      <path d="M110 52 C 122 40, 144 42, 152 52" fill="#2a1c14" opacity="0.75" />
     </svg>
   );
 }
