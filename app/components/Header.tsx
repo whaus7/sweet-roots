@@ -8,6 +8,7 @@ import { useUser } from "../contexts/UserContext";
 
 const STORE = [
   { href: "/csa", label: "CSA Produce" },
+  { href: "/restaurant-partners", label: "Restaurant Partners" },
   { href: "/store/microgreens", label: "Microgreens" },
   { href: "/store/continuous-flow-through-worm-bins", label: "Continuous-flow Beds" },
   { href: "/store/composting-worms", label: "Composting Worms" },
@@ -25,7 +26,10 @@ const EDUCATION_SECTIONS = [
   },
   {
     title: "CSA",
-    items: [{ href: "/csa#how-it-works", label: "How a share works" }],
+    items: [
+      { href: "/csa#how-it-works", label: "How a share works" },
+      { href: "/csa#season-menu", label: "Planting menu" },
+    ],
   },
   {
     title: "Microgreens",

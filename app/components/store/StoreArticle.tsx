@@ -7,6 +7,7 @@ export function StoreArticle({
   lede,
   image,
   sections,
+  wide = false,
 }: {
   id: string;
   kicker: string;
@@ -14,14 +15,15 @@ export function StoreArticle({
   lede: string;
   image?: { src: string; alt: string; width: number; height: number };
   sections: { heading: string; paragraphs: string[] }[];
+  wide?: boolean;
 }) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="border-t border-[#d9d0c0] bg-[#f4efe4] px-6 py-16 text-[#1c1812] sm:px-8 sm:py-24"
+      className="border-t border-[#d9d0c0] bg-[#f4efe4] px-5 py-16 text-[#1c1812] sm:px-8 sm:py-24"
     >
-      <article className="mx-auto max-w-2xl">
+      <article className={`mx-auto ${wide ? "max-w-6xl" : "max-w-2xl"}`}>
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#5c5348]">
           {kicker}
         </p>
@@ -31,8 +33,10 @@ export function StoreArticle({
         >
           {title}
         </h2>
-        <p className="mt-4 text-lg leading-relaxed text-[#3c342c]">{lede}</p>
-        {image ? (
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#3c342c]">
+          {lede}
+        </p>
+        {image && !wide ? (
           <Image
             src={image.src}
             alt={image.alt}
@@ -42,6 +46,15 @@ export function StoreArticle({
           />
         ) : null}
         <div className="mt-12 space-y-10">
+          {image && wide ? (
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              className="mb-5 h-auto w-[min(100%,16rem)] sm:float-right sm:mb-6 sm:ml-10 sm:w-[min(36%,18rem)]"
+            />
+          ) : null}
           {sections.map((section) => (
             <section key={section.heading}>
               <h3 className="catalog-display text-2xl">{section.heading}</h3>
@@ -55,6 +68,7 @@ export function StoreArticle({
               ))}
             </section>
           ))}
+          {image && wide ? <div className="clear-both" aria-hidden /> : null}
         </div>
       </article>
     </section>

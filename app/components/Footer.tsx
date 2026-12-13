@@ -9,6 +9,7 @@ const ACCENT = "#d4a017";
 const EXPLORE_LINKS = [
   { href: "/", label: "Home" },
   { href: "/csa", label: "CSA Produce" },
+  { href: "/restaurant-partners", label: "Restaurant Partners" },
   { href: "/store/composting-worms", label: "Composting Worms" },
   { href: "/store/continuous-flow-through-worm-bins", label: "Continuous-flow Beds" },
   { href: "/store/microgreens", label: "Microgreens" },
@@ -18,6 +19,7 @@ const EXPLORE_LINKS = [
 
 const GUIDE_LINKS = [
   { href: "/csa#how-it-works", label: "How the CSA works" },
+  { href: "/csa#season-menu", label: "Season planting menu" },
   { href: "/store/composting-worms#bioreactors", label: "Worm bioreactors" },
   { href: "/store/continuous-flow-through-worm-bins#one-bin", label: "One bin, not a stack" },
   { href: "/store/microgreens#winter-greens", label: "Winter microgreens" },

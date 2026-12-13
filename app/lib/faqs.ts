@@ -201,3 +201,60 @@ export const MICROGREEN_FAQS: FaqItem[] = [
     `),
   },
 ];
+
+export const RESTAURANT_FAQS: FaqItem[] = [
+  {
+    question: "What is the restaurant partnership at Jord Haus Farms?",
+    answer: answer(`
+      It is a farm-to-table partnership between our Redmond farm
+      and your kitchen.
+      We grow seasonal produce, herbs, and microgreens
+      and deliver them fresh to your restaurant.
+      Use the contact form to start a conversation.
+    `),
+  },
+  {
+    question: "What can a restaurant get from the farm?",
+    answer: answer(`
+      Seasonal vegetables, culinary herbs, and microgreens grown in living soil
+      on the farm.
+      The upcoming season's planting menu is on our CSA page,
+      so you can see what is being planted before it is ready.
+    `),
+  },
+  {
+    question: "How does delivery to my restaurant work?",
+    answer: answer(`
+      We deliver local fresh produce to the restaurant
+      so it arrives close to harvest.
+      We confirm delivery days and your service area with each kitchen
+      when you get in touch.
+    `),
+  },
+  {
+    question: "Do you publish prices for restaurants?",
+    answer: answer(`
+      No. Pricing depends on what your kitchen needs and what is in season.
+      Tell us what you cook and how often you order,
+      and we will talk through what makes sense.
+    `),
+  },
+  {
+    question: "How do I become a restaurant partner?",
+    answer: answer(`
+      Send a message through the contact form or call the farm.
+      Share your restaurant name, what you would like to cook with,
+      and when you would like to start.
+      We will follow up to plan the first deliveries.
+    `),
+  },
+  {
+    question: "Can restaurants order microgreens?",
+    answer: answer(`
+      Yes. We grow microgreens to order on the farm bench
+      and cut them when they are ready.
+      Ask about microgreens for your kitchen when you get in touch,
+      and we will confirm varieties and timing.
+    `),
+  },
+];

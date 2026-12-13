@@ -121,6 +121,10 @@ const BENEFITS = [
       Additonally, castings have natural plant growth hormones — like auxins and cytokinins — made by
       microbes in the worm's gut that stimulate stronger roots, germination, and leaf growth.
     `),
+    image: {
+      src: "/images/worms/benefits/benefit-plants.png",
+      alt: "Watercolor seedling rising from dark castings with a soft nutrient glow at the roots",
+    },
   },
   {
     id: "roots",
@@ -132,6 +136,10 @@ const BENEFITS = [
       [View this article to Learn more](/education/biology/how-soil-microbes-fix-nitrogen).
       A thriving worm population act as a continous tiller, creating a network of tunnels that allow air and water to circulate freely.
     `),
+    image: {
+      src: "/images/worms/benefits/benefit-roots.png",
+      alt: "Watercolor soil cross-section with roots following worm tunnels",
+    },
   },
   {
     id: "microbiome",
@@ -143,6 +151,10 @@ const BENEFITS = [
       With a healthy amount of worms present the soil stays aerated with beneficial aerobic microbes.
       Anerobic microbes are also present in the soil, but they are not as beneficial as the aerobic microbes.
     `),
+    image: {
+      src: "/images/worms/benefits/benefit-microbiome.png",
+      alt: "Watercolor worm cutaway showing the gut brewery of beneficial microbes",
+    },
   },
   {
     id: "water",
@@ -153,6 +165,10 @@ const BENEFITS = [
       Roots get the perfect mix of water and air, allowing for better root development and plant growth.
       This is why worm castings are so great for container gardening and small spaces.
     `),
+    image: {
+      src: "/images/worms/benefits/benefit-water.png",
+      alt: "Watercolor soil crumbs holding water droplets with tunnels draining excess",
+    },
   },
   {
     id: "disease",
@@ -162,6 +178,10 @@ const BENEFITS = [
       More microbe diversity means more competition, so the pathogens are less likely to thrive.
       Worm castings also deliver beneficial hormones to the plants that help them resist disease.
     `),
+    image: {
+      src: "/images/worms/benefits/benefit-disease.png",
+      alt: "Friendly watercolor microscope view of diverse soil microbes",
+    },
   },
   {
     id: "fungi",
@@ -171,6 +191,10 @@ const BENEFITS = [
       Mycorrhizae networks trade nutrients with plant roots in exchange for sugars.
       This cyclical relationship helps the plants grow and the fungi thrive.
     `),
+    image: {
+      src: "/images/worms/benefits/benefit-fungi.png",
+      alt: "Watercolor seedling with fungal threads linking soil castings to its roots",
+    },
   },
 ] as const;
 
@@ -281,7 +305,7 @@ export function WormBinStory() {
   return (
     <section
       aria-labelledby="worm-bin-story"
-      className="border-t border-[#d9d0c0] bg-[#ebe4d4] px-5 py-16 text-[#1c1812] sm:px-8 sm:py-24"
+      className="border-t border-[#d9d0c0] bg-[#ebe4d4] py-16 text-[#1c1812] sm:py-24"
     >
       <style>{`
         @keyframes worm-wiggle {
@@ -305,7 +329,7 @@ export function WormBinStory() {
         }
       `}</style>
 
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <header className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#5c5348]">
             In the soil
@@ -478,34 +502,81 @@ export function WormBinStory() {
           </div>
         </div>
 
-        <section
-          aria-labelledby="worm-bed-does"
-          className="mt-16 border-t border-[#d9d0c0] pt-14 sm:mt-20 sm:pt-16"
-        >
+      </div>
+
+      <section
+        aria-labelledby="worm-bed-does"
+        className="mt-16 border-t border-[#d9d0c0] sm:mt-20"
+      >
+        <div className="mx-auto max-w-6xl px-5 pt-14 sm:px-8 sm:pt-16">
           <h3 id="worm-bed-does" className="catalog-display text-3xl">
             What a busy worm bed does
           </h3>
-          <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {BENEFITS.map((benefit) => {
-              const Icon = BENEFIT_ICONS[benefit.id];
-              return (
-                <li key={benefit.id} className="flex gap-4">
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f4efe4] text-[#00340c]">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-                  </span>
-                  <div>
-                    <h4 className="catalog-display text-xl">{benefit.title}</h4>
-                    <p className="mt-1 text-base leading-relaxed text-[#3c342c]">
-                      <CopyText text={benefit.body} />
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      </div>
+        </div>
+        <div className="mt-16 border-t border-[#d9d0c0] sm:mt-20">
+          {BENEFITS.map((benefit, index) => (
+            <BenefitSplit
+              key={benefit.id}
+              benefit={benefit}
+              imageLeft={index % 2 === 0}
+              altTone={index % 2 === 1}
+            />
+          ))}
+        </div>
+      </section>
     </section>
+  );
+}
+
+function BenefitSplit({
+  benefit,
+  imageLeft,
+  altTone,
+}: {
+  benefit: (typeof BENEFITS)[number];
+  imageLeft: boolean;
+  altTone: boolean;
+}) {
+  const Icon = BENEFIT_ICONS[benefit.id];
+
+  return (
+    <article
+      aria-labelledby={`worm-benefit-${benefit.id}`}
+      className={`relative ${altTone ? "bg-[#f4efe4]" : "bg-[#ebe4d4]"}`}
+    >
+      <span
+        className="absolute left-1/2 top-0 z-20 flex h-[5.5rem] w-[5.5rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#00340c] text-[#f4efe4] shadow-[0_6px_18px_rgba(28,24,18,0.18)]"
+        aria-hidden
+      >
+        <Icon className="h-10 w-10" strokeWidth={1.6} />
+      </span>
+
+      <div
+        className={`mx-auto flex max-w-6xl flex-col items-center gap-8 px-5 pb-14 pt-16 sm:gap-10 sm:px-8 sm:pb-16 sm:pt-20 lg:min-h-[24rem] lg:flex-row lg:gap-14 lg:pt-16 ${
+          imageLeft ? "" : "lg:flex-row-reverse"
+        }`}
+      >
+        <div className="flex w-full shrink-0 items-center justify-center lg:w-[40%]">
+          <img
+            src={benefit.image.src}
+            alt={benefit.image.alt}
+            className="h-auto w-full max-w-[14rem] object-contain sm:max-w-[16rem] lg:max-w-[18rem]"
+          />
+        </div>
+
+        <div className="w-full max-w-xl lg:w-[60%] lg:max-w-none">
+          <h4
+            id={`worm-benefit-${benefit.id}`}
+            className="catalog-display text-2xl sm:text-3xl"
+          >
+            {benefit.title}
+          </h4>
+          <p className="mt-3 text-base leading-relaxed text-[#3c342c] sm:text-lg">
+            <CopyText text={benefit.body} />
+          </p>
+        </div>
+      </div>
+    </article>
   );
 }
 

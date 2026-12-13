@@ -45,6 +45,7 @@ export default function CompostingWormsPage() {
         id="bioreactors"
         kicker="Composting worms"
         title="Nature's bioreactors"
+        wide
         lede={copy(`
           A red wiggler is a living bioreactor and tireless composting machine.
           Scraps go in one end and biologicaly rich castings come out the other.

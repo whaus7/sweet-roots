@@ -2,6 +2,7 @@ import { CatalogShell } from "./components/catalog/CatalogShell";
 import { ContactBand } from "./components/contact/ContactBand";
 import { FarmHero } from "./components/home/FarmHero";
 import { FarmProductTiles } from "./components/home/FarmProductTiles";
+import { PartnerTiles } from "./components/home/PartnerTiles";
 import { site } from "./lib/site";
 
 export const metadata = {
@@ -17,6 +18,7 @@ export default function Home() {
     <>
       <CatalogShell>
         <FarmHero />
+        <PartnerTiles />
         <FarmProductTiles />
       </CatalogShell>
       <ContactBand />

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CatalogShell } from "@/app/components/catalog/CatalogShell";
+import { SeasonMenu } from "@/app/components/csa/SeasonMenu";
 import { ContactBand } from "@/app/components/contact/ContactBand";
 import { StoreFaq } from "@/app/components/store/StoreFaq";
 import { CSA_FAQS } from "@/app/lib/faqs";
@@ -64,6 +65,20 @@ export default function CsaPage() {
               </p>
             </section>
             <section>
+              <h2 className="catalog-display text-2xl">What we are planting</h2>
+              <p className="mt-3 text-base leading-relaxed text-[#3c342c]">
+                See the{" "}
+                <Link
+                  href="#season-menu"
+                  className="underline decoration-[#1c1812]/30 underline-offset-4 hover:decoration-[#1c1812]"
+                >
+                  upcoming season&apos;s planting menu
+                </Link>{" "}
+                below, with a link to each variety at Johnny&apos;s Selected
+                Seeds.
+              </p>
+            </section>
+            <section>
               <h2 className="catalog-display text-2xl">Produce and trays</h2>
               <p className="mt-3 text-base leading-relaxed text-[#3c342c]">
                 CSA shares are market-farm produce.{" "}
@@ -88,6 +103,7 @@ export default function CsaPage() {
             </Link>
           </p>
         </article>
+        <SeasonMenu />
         <StoreFaq faqs={CSA_FAQS} heading="CSA questions" />
       </CatalogShell>
       <ContactBand source="contact" />

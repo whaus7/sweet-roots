@@ -4,6 +4,7 @@ import { site } from "@/app/lib/site";
 const PATHS = [
   "/",
   "/csa",
+  "/restaurant-partners",
   "/store/composting-worms",
   "/store/continuous-flow-through-worm-bins",
   "/store/microgreens",

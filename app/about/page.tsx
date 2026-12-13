@@ -65,8 +65,15 @@ export default function AboutPage() {
                 >
                   CSA produce
                 </Link>{" "}
-                comes off those beds and is picked up at the farm. Microgreen
-                trays are cut at the bench.{" "}
+                comes off those beds and is picked up at the farm. Our{" "}
+                <Link
+                  href="/restaurant-partners"
+                  className="underline decoration-[#1c1812]/30 underline-offset-4 hover:decoration-[#1c1812]"
+                >
+                  restaurant partners
+                </Link>{" "}
+                get fresh produce delivered to the kitchen. Microgreen trays
+                are cut at the bench.{" "}
                 <Link
                   href="/store/composting-worms"
                   className="underline decoration-[#1c1812]/30 underline-offset-4 hover:decoration-[#1c1812]"
