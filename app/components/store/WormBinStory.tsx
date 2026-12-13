@@ -250,14 +250,14 @@ const SCRAP_PIECES = [
 ] as const;
 
 const SCRAP_FALLS = [
-  { left: "14%", delay: 0, piece: 0, size: 28, spin: -18 },
-  { left: "32%", delay: 0.45, piece: 2, size: 32, spin: 12 },
-  { left: "48%", delay: 0.9, piece: 1, size: 34, spin: -8 },
-  { left: "64%", delay: 0.25, piece: 4, size: 26, spin: 20 },
-  { left: "78%", delay: 0.7, piece: 3, size: 30, spin: -14 },
-  { left: "22%", delay: 1.15, piece: 1, size: 24, spin: 16 },
-  { left: "56%", delay: 1.4, piece: 0, size: 22, spin: -22 },
-  { left: "70%", delay: 1.05, piece: 2, size: 28, spin: 10 },
+  { left: "14%", delay: 0, piece: 0, size: 84, spin: -18 },
+  { left: "32%", delay: 0.45, piece: 2, size: 96, spin: 12 },
+  { left: "48%", delay: 0.9, piece: 1, size: 102, spin: -8 },
+  { left: "64%", delay: 0.25, piece: 4, size: 78, spin: 20 },
+  { left: "78%", delay: 0.7, piece: 3, size: 90, spin: -14 },
+  { left: "22%", delay: 1.15, piece: 1, size: 72, spin: 16 },
+  { left: "56%", delay: 1.4, piece: 0, size: 66, spin: -22 },
+  { left: "70%", delay: 1.05, piece: 2, size: 84, spin: 10 },
 ] as const;
 
 const HOLES = [16, 38, 62, 84] as const;
